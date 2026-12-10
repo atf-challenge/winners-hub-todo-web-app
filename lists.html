@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>My lists · Winners Hub</title></head><body>
+<header class="topbar"><a class="brand" href="lists.html"><span class="mark">W</span>Winners Hub</a><div class="who"><span id="who"></span><button id="logout" class="btn ghost sm">Log out</button></div></header>
+<main class="container">
+  <div class="page-head"><h1>My lists</h1><p class="muted" id="count"></p></div>
+  <form id="new-list" class="card add" novalidate>
+    <input name="name" maxlength="60" placeholder="Name a new list, e.g. Weekend errands" aria-label="New list name">
+    <button class="btn">Add list</button>
+  </form>
+  <section id="grid" class="grid" aria-live="polite"><p class="muted"><span class="spin"></span>Loading your lists</p></section>
+</main>
+<script type="module" src="js/lists.js"></script></body></html>

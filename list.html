@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>List · Winners Hub</title></head><body>
+<header class="topbar"><a class="brand" href="lists.html"><span class="mark">W</span>Winners Hub</a><div class="who"><span id="who"></span><button id="logout" class="btn ghost sm">Log out</button></div></header>
+<main class="container">
+  <a class="back" href="lists.html">&larr; All lists</a>
+  <div class="page-head"><h1 id="title">Loading</h1><p class="muted" id="summary"></p></div>
+  <div class="bar" aria-hidden="true"><i id="progress" style="width:0"></i></div>
+  <form id="new-item" class="card add" novalidate>
+    <input name="text" maxlength="200" placeholder="Add an item" aria-label="New item">
+    <button class="btn">Add item</button>
+  </form>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-f="all" aria-pressed="true">All</button>
+    <button class="tab" data-f="open" aria-pressed="false">Open</button>
+    <button class="tab" data-f="done" aria-pressed="false">Done</button>
+    <button class="btn ghost sm" id="clear" hidden>Clear completed</button>
+  </div>
+  <section class="card"><ul class="items" id="items" aria-live="polite"><li class="item"><span class="spin"></span>Loading items</li></ul></section>
+</main>
+<script type="module" src="js/items.js"></script></body></html>

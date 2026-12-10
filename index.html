@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>Winners Hub</title></head><body>
+<header class="topbar"><a class="brand" href="index.html"><span class="mark">W</span>Winners Hub</a><nav class="row"><a class="btn ghost sm" href="login.html">Log in</a><a class="btn sm" href="signup.html">Sign up</a></nav></header>
+<main class="hero">
+  <section>
+    <h1>Welcome to Winners Hub TODO Web App,</h1>
+    <p class="lead">Kindly Login to start</p>
+    <div class="row"><a class="btn" id="cta" href="login.html">Log in</a><a class="btn ghost" id="cta2" href="signup.html">Create an account</a></div>
+  </section>
+  <aside class="card medal" aria-hidden="true">
+    <h3>This week</h3>
+    <ul><li class="d">Send the project brief</li><li class="d">Book the venue</li><li>Review team updates</li><li>Plan Friday's demo</li></ul>
+  </aside>
+</main>
+<script type="module">
+import {api} from './js/api.js';
+api.me().then(()=>{const c=document.getElementById('cta');c.textContent='Open my lists';c.href='lists.html';document.getElementById('cta2').hidden=true}).catch(()=>{});
+</script></body></html>

@@ -1,0 +1,59 @@
+import { api } from './api.js';
+import { $, h, toast, confirmBox, requireAuth } from './ui.js';
+
+await requireAuth();
+const grid = $('#grid');
+let lists = [];
+
+async function load() {
+  try { lists = await api.getLists(); render(); }
+  catch (e) { grid.replaceChildren(h('p', { class: 'error' }, 'Could not load your lists. ' + e.message)); }
+}
+
+function render() {
+  $('#count').textContent = lists.length ? `${lists.length} list${lists.length > 1 ? 's' : ''}` : '';
+  if (!lists.length) {
+    grid.replaceChildren(h('div', { class: 'empty' }, h('h3', {}, 'No lists yet'), h('p', {}, 'Name your first list above to get started.')));
+    return;
+  }
+  grid.replaceChildren(...lists.map(card));
+}
+
+function card(l) {
+  const head = h('div', {}, h('a', { class: 'list-title', href: 'list.html?id=' + encodeURIComponent(l.id) }, l.name));
+  const open = l.openCount;
+  return h('article', { class: 'card list-card' }, head,
+    h('div', { class: 'foot' },
+      h('span', { class: 'badge' + (open ? '' : ' zero') }, open ? `${open} open` : 'All done'),
+      h('div', { class: 'acts' },
+        h('button', { class: 'btn ghost sm', onclick: () => rename(l, head) }, 'Rename'),
+        h('button', { class: 'btn ghost sm', onclick: () => remove(l) }, 'Delete'))));
+}
+
+function rename(l, head) {
+  const input = h('input', { class: 'inline', value: l.name, maxlength: 60, 'aria-label': 'List name' });
+  const f = h('form', { class: 'row', novalidate: true, onsubmit: async e => {
+    e.preventDefault();
+    const name = input.value.trim();
+    if (!name) return toast('A list needs a name.', 'err');
+    try { await api.renameList(l.id, name); l.name = name; render(); toast('List renamed'); }
+    catch (x) { toast(x.message, 'err'); }
+  } }, input, h('button', { class: 'btn sm' }, 'Save'), h('button', { type: 'button', class: 'btn ghost sm', onclick: render }, 'Cancel'));
+  head.replaceChildren(f); input.focus(); input.select();
+}
+
+async function remove(l) {
+  if (!await confirmBox('Delete this list?', `"${l.name}" and all its items will be removed.`)) return;
+  try { await api.deleteList(l.id); lists = lists.filter(x => x.id !== l.id); render(); toast('List deleted'); }
+  catch (x) { toast(x.message, 'err'); }
+}
+
+$('#new-list').addEventListener('submit', async e => {
+  e.preventDefault();
+  const input = e.target.name, name = input.value.trim();
+  if (!name) return toast('Enter a name for your list.', 'err');
+  try { const l = await api.createList(name); lists.unshift(l); input.value = ''; render(); }
+  catch (x) { toast(x.message, 'err'); }
+});
+
+load();
