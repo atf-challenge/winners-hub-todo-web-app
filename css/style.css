@@ -103,4 +103,12 @@ dialog p{color:var(--muted);margin:.5rem 0 1.4rem}
 .medal li.d{text-decoration:line-through;color:var(--muted)}
 .medal ul{margin:0;padding:0}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:3rem;min-height:0}.who span{display:none}}
+.item-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:.15rem}.item-copy .txt{flex:none}
+.due{font-size:.82rem;color:var(--muted)}.due.overdue{color:var(--danger);font-weight:700}
+.overdue-item{box-shadow:inset 4px 0 var(--danger)}
+.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font-size:1rem;cursor:pointer}
+.icon-btn:hover{background:var(--soft)}.item[draggable=true]{cursor:grab}.item[draggable=true]:active{cursor:grabbing}
+.edit-item{flex:1;display:flex;flex-direction:column;gap:.5rem}.edit-fields{align-items:center}.edit-fields input{min-width:0}
+.add input[type=date]{max-width:180px}
+@media(max-width:760px){.add{flex-wrap:wrap}.add input[type=date]{max-width:none}.edit-fields{align-items:stretch}.item{align-items:flex-start}.item>.acts{flex-wrap:wrap;justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

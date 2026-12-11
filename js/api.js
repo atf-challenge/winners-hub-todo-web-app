@@ -19,8 +19,10 @@ export const api = {
   renameList: (id, name) => request(`/api/lists/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ name }) }),
   deleteList: id => request(`/api/lists/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   getItems: listId => request(`/api/lists/${encodeURIComponent(listId)}/items`),
-  addItem: (listId, text) => request(`/api/lists/${encodeURIComponent(listId)}/items`, { method: 'POST', body: JSON.stringify({ text }) }),
+  addItem: (listId, text, dueDate = null) => request(`/api/lists/${encodeURIComponent(listId)}/items`, { method: 'POST', body: JSON.stringify({ text, dueDate }) }),
   editItem: (id, text) => request(`/api/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ text }) }),
+  setDueDate: (id, dueDate) => request(`/api/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ dueDate }) }),
+  reorderItem: (id, position) => request(`/api/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ position }) }),
   toggleItem: (id, done) => request(`/api/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ done }) }),
   deleteItem: id => request(`/api/items/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 };

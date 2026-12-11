@@ -22,6 +22,27 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
+    if (Object.prototype.hasOwnProperty.call(req.body || {}, 'dueDate')) {
+      const dueDate = req.body.dueDate ? String(req.body.dueDate) : null;
+      if (dueDate && !/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) return res.status(400).json({ error: 'Enter a valid due date.' });
+      await sql`UPDATE items SET due_date = ${dueDate}, updated_at = NOW() WHERE id = ${id}`;
+      return res.status(200).json({ ok: true });
+    }
+
+    if (Object.prototype.hasOwnProperty.call(req.body || {}, 'position')) {
+      if (!Number.isInteger(req.body.position) || req.body.position < 0) return res.status(400).json({ error: 'Invalid item position.' });
+      const [item] = await sql`SELECT list_id FROM items WHERE id = ${id}`;
+      if (!item) return res.status(404).json({ error: 'Item not found.' });
+      const ordered = await sql`SELECT id FROM items WHERE list_id = ${item.list_id} ORDER BY position ASC NULLS LAST, created_at ASC`;
+      const remaining = ordered.filter(row => row.id !== id);
+      const target = Math.min(req.body.position, remaining.length);
+      remaining.splice(target, 0, { id });
+      for (let position = 0; position < remaining.length; position++) {
+        await sql`UPDATE items SET position = ${position}, updated_at = NOW() WHERE id = ${remaining[position].id}`;
+      }
+      return res.status(200).json({ ok: true });
+    }
+
     if (Object.prototype.hasOwnProperty.call(req.body || {}, 'done')) {
       if (typeof req.body.done !== 'boolean') return res.status(400).json({ error: 'Done must be true or false.' });
       await sql`UPDATE items SET done = ${req.body.done}, updated_at = NOW() WHERE id = ${id}`;
