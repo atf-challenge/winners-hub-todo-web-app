@@ -52,8 +52,9 @@ label{display:block;font-weight:600;font-size:.92rem;margin:1rem 0 .35rem}
 .add input{border:0;background:transparent;flex:1}.add input:focus{box-shadow:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
 .list-card{padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:1rem;border-top:3px solid var(--brass)}
+.list-card-head{display:flex;align-items:center;min-height:2.2rem}.open-list{white-space:nowrap}.list-card:focus-within{border-color:var(--brass)}
 .list-title{font-family:"Instrument Serif",serif;font-size:1.55rem;line-height:1.15;text-decoration:none;word-break:break-word}
-.list-title:hover{text-decoration:underline;text-decoration-color:var(--brass)}
+.list-title{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--brass) 55%,transparent);text-underline-offset:.25rem}.list-title:hover{text-decoration-thickness:2px;text-decoration-color:var(--brass)}
 .list-card .foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto}
 .badge{background:var(--brass-soft);color:var(--ink);padding:.2rem .7rem;border-radius:99px;font-size:.85rem;font-weight:600}
 .badge.zero{background:color-mix(in srgb,var(--moss) 18%,transparent)}

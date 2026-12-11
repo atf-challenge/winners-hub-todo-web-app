@@ -20,7 +20,9 @@ function render() {
 }
 
 function card(l) {
-  const head = h('div', {}, h('a', { class: 'list-title', href: 'list.html?id=' + encodeURIComponent(l.id) }, l.name));
+  const openUrl = 'list.html?id=' + encodeURIComponent(l.id);
+  const head = h('div', { class: 'list-card-head' },
+    h('a', { class: 'list-title', href: openUrl, 'aria-label': `Open ${l.name}` }, l.name));
   const notStarted = l.notStartedCount ?? l.openCount ?? 0;
   const inProgress = l.inProgressCount ?? 0;
   const done = l.doneCount ?? 0;
@@ -30,6 +32,7 @@ function card(l) {
       h('span', { class: 'badge progress' }, `${inProgress} in progress`),
       h('span', { class: 'badge zero' }, `${done} done`)),
     h('div', { class: 'foot' },
+      h('a', { class: 'btn sm open-list', href: openUrl, 'aria-label': `Open ${l.name}` }, 'Open list →'),
       h('div', { class: 'acts' },
         h('button', { class: 'btn ghost sm', onclick: () => rename(l, head) }, 'Rename'),
         h('button', { class: 'btn ghost sm', onclick: () => remove(l) }, 'Delete'))));
