@@ -124,8 +124,12 @@ dialog p{color:var(--muted);margin:.5rem 0 1.4rem}
   .item{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;padding:.75rem}
   .item .status-select{width:100%;max-width:none;min-width:0}
   .item-copy{width:100%}
-  .item>.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:.35rem}
+  .item>.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:.4rem}
   .item>.acts>*{min-width:0;width:100%;justify-self:stretch}
-  .item>.acts .btn.sm{padding:.4rem .25rem;font-size:.8rem}
+  .item>.acts .btn.sm{padding:.4rem .5rem;font-size:.85rem}
+  #new-item.card.add{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+  #new-item input[name=text]{grid-column:1/-1;width:100%;min-width:0;border:1px solid var(--line);background:var(--bg)}
+  #new-item input[type=date]{grid-column:1;width:100%;min-width:0;max-width:none}
+  #new-item button{grid-column:2;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
