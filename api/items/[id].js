@@ -43,13 +43,20 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    if (Object.prototype.hasOwnProperty.call(req.body || {}, 'done')) {
-      if (typeof req.body.done !== 'boolean') return res.status(400).json({ error: 'Done must be true or false.' });
-      await sql`UPDATE items SET done = ${req.body.done}, updated_at = NOW() WHERE id = ${id}`;
+    if (Object.prototype.hasOwnProperty.call(req.body || {}, 'status')) {
+      const status = req.body.status;
+      if (!['not_started', 'in_progress', 'done'].includes(status)) return res.status(400).json({ error: 'Invalid item status.' });
+      await sql`UPDATE items SET status = ${status}, done = ${status === 'done'}, updated_at = NOW() WHERE id = ${id}`;
       return res.status(200).json({ ok: true });
     }
 
-    return res.status(400).json({ error: 'Provide text or done.' });
+    if (Object.prototype.hasOwnProperty.call(req.body || {}, 'done')) {
+      if (typeof req.body.done !== 'boolean') return res.status(400).json({ error: 'Done must be true or false.' });
+      await sql`UPDATE items SET done = ${req.body.done}, status = ${req.body.done ? 'done' : 'not_started'}, updated_at = NOW() WHERE id = ${id}`;
+      return res.status(200).json({ ok: true });
+    }
+
+    return res.status(400).json({ error: 'Provide text, dueDate, status, position, or done.' });
   }
 
   if (req.method === 'DELETE') {

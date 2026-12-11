@@ -103,6 +103,11 @@ dialog p{color:var(--muted);margin:.5rem 0 1.4rem}
 .medal li.d{text-decoration:line-through;color:var(--muted)}
 .medal ul{margin:0;padding:0}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:3rem;min-height:0}.who span{display:none}}
+.status-summary{display:flex;flex-wrap:wrap;gap:.35rem}.badge.progress{background:color-mix(in srgb,var(--brass) 28%,transparent)}
+.status-select{font:inherit;max-width:145px;min-width:125px;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.status-select option{background:var(--card);color:var(--ink)}
+.item.status-done .txt{text-decoration:line-through;color:var(--muted)}.item.status-done{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.item.status-in_progress{border-left:3px solid var(--brass)}.item.status-not_started{border-left:3px solid var(--line)}
 .item-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:.15rem}.item-copy .txt{flex:none}
 .due{font-size:.82rem;color:var(--muted)}.due.overdue{color:var(--danger);font-weight:700}
 .overdue-item{box-shadow:inset 4px 0 var(--danger)}

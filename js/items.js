@@ -11,7 +11,11 @@ try {
   const data = await api.getItems(listId);
   $('#title').textContent = data.list.name;
   document.title = data.list.name + ' · Winners Hub';
-  items = data.items.map(item => ({ ...item, dueDate: dueDateString(item.dueDate) }));
+  items = data.items.map(item => ({
+    ...item,
+    status: item.status || (item.done ? 'done' : 'not_started'),
+    dueDate: dueDateString(item.dueDate)
+  }));
   render();
 } catch (e) {
   toast('That list could not be found.', 'err');
@@ -43,17 +47,18 @@ function formatDueDate(value) {
 
 function isOverdue(i) {
   const dateString = dueDateString(i.dueDate);
-  return !i.done && dateString && dateString < localToday();
+  return i.status !== 'done' && dateString && dateString < localToday();
 }
 
 function render() {
-  const done = items.filter(i => i.done).length;
-  const open = items.length - done;
-  $('#summary').textContent = items.length ? `${open} open, ${done} done` : '';
+  const notStarted = items.filter(i => i.status === 'not_started').length;
+  const inProgress = items.filter(i => i.status === 'in_progress').length;
+  const done = items.filter(i => i.status === 'done').length;
+  $('#summary').textContent = items.length ? `${notStarted} not started · ${inProgress} in progress · ${done} done` : '';
   $('#progress').style.width = items.length ? (done / items.length * 100) + '%' : '0';
   $('#clear').hidden = !done;
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-pressed', t.dataset.f === filter));
-  const shown = items.filter(i => filter === 'all' || (filter === 'done') === i.done)
+  const shown = items.filter(i => filter === 'all' || i.status === filter)
     .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
   if (!shown.length) {
     ul.replaceChildren(h('li', { class: 'item muted' }, items.length ? 'Nothing here with this filter.' : 'This list is empty. Add your first item above.'));
@@ -67,11 +72,18 @@ function row(i) {
   const due = h('span', { class: 'due' + (isOverdue(i) ? ' overdue' : '') }, i.dueDate
     ? (isOverdue(i) ? `Overdue · ${formatDueDate(i.dueDate)}` : `Due ${formatDueDate(i.dueDate)}`)
     : 'No due date');
-  const box = h('input', { type: 'checkbox', checked: i.done, 'aria-label': `Mark ${i.text} ${i.done ? 'not done' : 'done'}`, onchange: async e => {
-    try { await api.toggleItem(i.id, e.target.checked); i.done = e.target.checked; render(); }
-    catch (x) { e.target.checked = i.done; toast(x.message, 'err'); }
-  } });
-  const li = h('li', { class: 'item' + (i.done ? ' done' : '') + (isOverdue(i) ? ' overdue-item' : '') }, box,
+  const statusSelect = h('select', { class: 'status-select', 'aria-label': `Status for ${i.text}`, onchange: async e => {
+    try {
+      await api.setStatus(i.id, e.target.value);
+      i.status = e.target.value;
+      i.done = e.target.value === 'done';
+      render();
+    } catch (x) { toast(x.message, 'err'); render(); }
+  } },
+    h('option', { value: 'not_started', selected: i.status === 'not_started' }, 'Not started'),
+    h('option', { value: 'in_progress', selected: i.status === 'in_progress' }, 'In progress'),
+    h('option', { value: 'done', selected: i.status === 'done' }, 'Done'));
+  const li = h('li', { class: 'item status-' + (i.status || 'not_started') + (isOverdue(i) ? ' overdue-item' : '') }, statusSelect,
     h('div', { class: 'item-copy' }, txt, due),
     h('div', { class: 'acts' },
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': `Move ${i.text} up`, title: 'Move up', onclick: () => move(i, -1) }, '↑'),
@@ -142,7 +154,7 @@ $('#new-item').addEventListener('submit', async e => {
   if (!text) return toast('Type something to add.', 'err');
   try {
     const item = await api.addItem(listId, text, dueDate);
-    items.push({ ...item, dueDate: dueDateString(item.dueDate) });
+    items.push({ ...item, status: item.status || 'not_started', dueDate: dueDateString(item.dueDate) });
     e.target.text.value = '';
     e.target.dueDate.value = '';
     render();
@@ -152,7 +164,7 @@ $('#new-item').addEventListener('submit', async e => {
 $('#tabs').addEventListener('click', e => { const f = e.target.dataset?.f; if (f) { filter = f; render(); } });
 
 $('#clear').addEventListener('click', async () => {
-  const gone = items.filter(i => i.done);
-  try { await Promise.all(gone.map(i => api.deleteItem(i.id))); items = items.filter(i => !i.done); render(); toast('Completed items cleared'); }
+  const gone = items.filter(i => i.status === 'done');
+  try { await Promise.all(gone.map(i => api.deleteItem(i.id))); items = items.filter(i => i.status !== 'done'); render(); toast('Completed items cleared'); }
   catch (x) { toast(x.message, 'err'); }
 });

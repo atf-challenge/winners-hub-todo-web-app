@@ -8,7 +8,10 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     const lists = await sql`
       SELECT l.id, l.name,
-        COUNT(i.id) FILTER (WHERE i.done = FALSE)::int AS "openCount"
+        COUNT(i.id) FILTER (WHERE i.status <> 'done')::int AS "openCount",
+        COUNT(i.id) FILTER (WHERE i.status = 'not_started')::int AS "notStartedCount",
+        COUNT(i.id) FILTER (WHERE i.status = 'in_progress')::int AS "inProgressCount",
+        COUNT(i.id) FILTER (WHERE i.status = 'done')::int AS "doneCount"
       FROM lists l
       LEFT JOIN items i ON i.list_id = l.id
       WHERE l.user_id = ${user.id}

@@ -21,10 +21,15 @@ function render() {
 
 function card(l) {
   const head = h('div', {}, h('a', { class: 'list-title', href: 'list.html?id=' + encodeURIComponent(l.id) }, l.name));
-  const open = l.openCount;
+  const notStarted = l.notStartedCount ?? l.openCount ?? 0;
+  const inProgress = l.inProgressCount ?? 0;
+  const done = l.doneCount ?? 0;
   return h('article', { class: 'card list-card' }, head,
+    h('div', { class: 'status-summary', 'aria-label': 'Task status counts' },
+      h('span', { class: 'badge' }, `${notStarted} not started`),
+      h('span', { class: 'badge progress' }, `${inProgress} in progress`),
+      h('span', { class: 'badge zero' }, `${done} done`)),
     h('div', { class: 'foot' },
-      h('span', { class: 'badge' + (open ? '' : ' zero') }, open ? `${open} open` : 'All done'),
       h('div', { class: 'acts' },
         h('button', { class: 'btn ghost sm', onclick: () => rename(l, head) }, 'Rename'),
         h('button', { class: 'btn ghost sm', onclick: () => remove(l) }, 'Delete'))));

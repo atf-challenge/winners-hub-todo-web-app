@@ -23,6 +23,7 @@ export const api = {
   editItem: (id, text) => request(`/api/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ text }) }),
   setDueDate: (id, dueDate) => request(`/api/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ dueDate }) }),
   reorderItem: (id, position) => request(`/api/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ position }) }),
+  setStatus: (id, status) => request(`/api/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ status }) }),
   toggleItem: (id, done) => request(`/api/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ done }) }),
   deleteItem: id => request(`/api/items/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 };
