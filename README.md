@@ -2,6 +2,10 @@
 
 A responsive server-backed to-do app with account authentication, private lists, and list items.
 
+Live app: https://winners-hub-todo-web-app.vercel.app
+
+Repository: https://github.com/atf-challenge/winners-hub-todo-web-app
+
 ## Stack
 
 - HTML, CSS, and ES modules
@@ -15,8 +19,8 @@ A responsive server-backed to-do app with account authentication, private lists,
 1. Install Node.js 20+ and Vercel CLI.
 2. Run `npm install`.
 3. Create a Neon or other Postgres database and run `sql/schema.sql` in it.
-4. Copy `.env.example` to `.env.local` and set `DATABASE_URL` and a random `SESSION_SECRET` of at least 32 characters.
-5. Run `npx vercel dev` and open the URL printed by Vercel. Do not use `npm run dev`; this project is not a framework that should invoke Vercel recursively.
+4. Copy `.env.example` to `.env.local` only if local development is needed, then set `DATABASE_URL` and a random `SESSION_SECRET` of at least 32 characters. Do not commit `.env.local`.
+5. Run `npx vercel dev` and open the local URL printed by Vercel.
 
 ## Deploy to Vercel
 
@@ -25,23 +29,27 @@ A responsive server-backed to-do app with account authentication, private lists,
 3. Import the repository in Vercel.
 4. Add `DATABASE_URL` and `SESSION_SECRET` as environment variables for Production and Preview. `DATABASE_URL` must use SSL.
 5. Generate `SESSION_SECRET` with `openssl rand -base64 48` and never commit it.
-6. Deploy, then create a test account and add at least one list with one done and one open item.
+6. Deploy, then create a test account and add at least one list with Not started, In progress, and Done tasks.
 
-## Useful Student Developer Pack tools
+## Useful services
 
-- GitHub Copilot and Codespaces for development and review.
 - Vercel for HTTPS hosting and preview deployments.
-- Neon or Supabase for managed Postgres.
-- GitHub Actions for the stretch-goal CI pipeline.
-- Sentry or Logtail for production error monitoring if judges or users report issues.
+- Neon for managed Postgres.
+
+## Judge test account
+
+- Email: `judge@winnershub.app`
+- Password: `WinnersHub2026!`
+
+The account includes a `Judge Demo` list with Not started, In progress, and Done tasks.
 
 ## Submission checklist
 
-- [ ] Live HTTPS URL
-- [ ] Public GitHub repository or a repository shared with judges
-- [ ] Test account email and password
-- [ ] Test account contains one list and a mix of done/open items
-- [ ] README, stack, hosting, local setup, and known issues complete
+- [x] Live HTTPS URL
+- [x] GitHub repository
+- [x] Judge test account email and password
+- [x] Judge test account contains at least one list with a mix of task statuses
+- [x] README, stack, hosting, local setup, and known issues
 
 ## Known issues
 
