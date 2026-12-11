@@ -11,7 +11,7 @@ try {
   const data = await api.getItems(listId);
   $('#title').textContent = data.list.name;
   document.title = data.list.name + ' · Winners Hub';
-  items = data.items;
+  items = data.items.map(item => ({ ...item, dueDate: dueDateString(item.dueDate) }));
   render();
 } catch (e) {
   toast('That list could not be found.', 'err');
@@ -23,14 +23,27 @@ function localToday() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
+function dueDateString(value) {
+  if (!value) return null;
+  if (typeof value === 'string') {
+    const dateMatch = value.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (dateMatch) return dateMatch[1];
+  }
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`;
+}
+
 function formatDueDate(value) {
-  if (!value) return '';
+  const dateString = dueDateString(value);
+  if (!dateString) return 'Invalid due date';
   return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-    .format(new Date(value + 'T00:00:00Z'));
+    .format(new Date(dateString + 'T00:00:00Z'));
 }
 
 function isOverdue(i) {
-  return !i.done && i.dueDate && i.dueDate < localToday();
+  const dateString = dueDateString(i.dueDate);
+  return !i.done && dateString && dateString < localToday();
 }
 
 function render() {
@@ -129,7 +142,7 @@ $('#new-item').addEventListener('submit', async e => {
   if (!text) return toast('Type something to add.', 'err');
   try {
     const item = await api.addItem(listId, text, dueDate);
-    items.push(item);
+    items.push({ ...item, dueDate: dueDateString(item.dueDate) });
     e.target.text.value = '';
     e.target.dueDate.value = '';
     render();

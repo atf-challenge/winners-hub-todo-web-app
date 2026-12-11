@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   if (!list) return res.status(404).json({ error: 'List not found.' });
 
   if (req.method === 'GET') {
-    const items = await sql`SELECT id, text, done, due_date AS "dueDate", position FROM items WHERE list_id = ${listId} ORDER BY position ASC NULLS LAST, created_at ASC`;
+    const items = await sql`SELECT id, text, done, due_date::text AS "dueDate", position FROM items WHERE list_id = ${listId} ORDER BY position ASC NULLS LAST, created_at ASC`;
     return res.status(200).json({ list, items });
   }
 
@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     const dueDate = req.body?.dueDate ? String(req.body.dueDate) : null;
     if (dueDate && !/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) return res.status(400).json({ error: 'Enter a valid due date.' });
     const [positionRow] = await sql`SELECT COALESCE(MAX(position), -1) + 1 AS position FROM items WHERE list_id = ${listId}`;
-    const [item] = await sql`INSERT INTO items (list_id, text, due_date, position) VALUES (${listId}, ${text}, ${dueDate}, ${positionRow.position}) RETURNING id, text, done, due_date AS "dueDate", position`;
+    const [item] = await sql`INSERT INTO items (list_id, text, due_date, position) VALUES (${listId}, ${text}, ${dueDate}, ${positionRow.position}) RETURNING id, text, done, due_date::text AS "dueDate", position`;
     return res.status(201).json(item);
   }
 
