@@ -7,6 +7,8 @@
     "check": "node scripts/validate-build.js"
   },
   "dependencies": {
+    "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.23",
     "@neondatabase/serverless": "^1.0.2",
     "bcryptjs": "^3.0.3",
     "jose": "^6.1.3"
