@@ -120,4 +120,12 @@ dialog p{color:var(--muted);margin:.5rem 0 1.4rem}
 .edit-item{flex:1;display:flex;flex-direction:column;gap:.5rem}.edit-fields{align-items:center}.edit-fields input{min-width:0}
 .add input[type=date]{max-width:180px}
 @media(max-width:760px){.add{flex-wrap:wrap}.add input[type=date]{max-width:none}.edit-fields{align-items:stretch}.item{align-items:flex-start}.item>.acts{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:560px){
+  .item{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;padding:.75rem}
+  .item .status-select{width:100%;max-width:none;min-width:0}
+  .item-copy{width:100%}
+  .item>.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:.35rem}
+  .item>.acts>*{min-width:0;width:100%;justify-self:stretch}
+  .item>.acts .btn.sm{padding:.4rem .25rem;font-size:.8rem}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
