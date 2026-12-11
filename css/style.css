@@ -55,7 +55,9 @@ label{display:block;font-weight:600;font-size:.92rem;margin:1rem 0 .35rem}
 .list-card-head{display:flex;align-items:center;min-height:2.2rem}.open-list{white-space:nowrap}.list-card:focus-within{border-color:var(--brass)}
 .list-title{font-family:"Instrument Serif",serif;font-size:1.55rem;line-height:1.15;text-decoration:none;word-break:break-word}
 .list-title{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--brass) 55%,transparent);text-underline-offset:.25rem}.list-title:hover{text-decoration-thickness:2px;text-decoration-color:var(--brass)}
-.list-card .foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto}
+.list-card .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:auto;width:100%}
+.list-card .acts{display:flex;justify-content:flex-end;flex-wrap:wrap;max-width:100%}
+.list-card .acts .btn{white-space:nowrap}
 .badge{background:var(--brass-soft);color:var(--ink);padding:.2rem .7rem;border-radius:99px;font-size:.85rem;font-weight:600}
 .badge.zero{background:color-mix(in srgb,var(--moss) 18%,transparent)}
 .inline{padding:.45rem .6rem!important}
@@ -104,6 +106,7 @@ dialog p{color:var(--muted);margin:.5rem 0 1.4rem}
 .medal li.d{text-decoration:line-through;color:var(--muted)}
 .medal ul{margin:0;padding:0}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:3rem;min-height:0}.who span{display:none}}
+@media(max-width:460px){.list-card .foot{align-items:stretch}.list-card .open-list{width:100%}.list-card .acts{width:100%;justify-content:space-between}.list-card .acts .btn{flex:1}}
 .status-summary{display:flex;flex-wrap:wrap;gap:.35rem}.badge.progress{background:color-mix(in srgb,var(--brass) 28%,transparent)}
 .status-select{font:inherit;max-width:145px;min-width:125px;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .status-select option{background:var(--card);color:var(--ink)}
