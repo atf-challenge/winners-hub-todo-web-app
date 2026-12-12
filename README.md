@@ -43,6 +43,9 @@ Repository: https://github.com/atf-challenge/winners-hub-todo-web-app
 
 The account includes a `Judge Demo` list with Not started, In progress, and Done tasks.
 
+## App Video Demo
+- Link: https://www.loom.com/share/33d8cfd39e484a5c9a6ada630181c947
+
 ## Submission checklist
 
 - [x] Live HTTPS URL
@@ -50,6 +53,7 @@ The account includes a `Judge Demo` list with Not started, In progress, and Done
 - [x] Judge test account email and password
 - [x] Judge test account contains at least one list with a mix of task statuses
 - [x] README, stack, hosting, local setup, and known issues
+- [x] App Video Demo
 
 ## Known issues
 
